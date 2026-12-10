@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+
+# Scraped FBref match logs: kept locally, not distributed (see README)
+data/

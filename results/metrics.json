@@ -1,0 +1,337 @@
+{
+  "data": {
+    "team_match_rows": 2639,
+    "rows_with_all_stats": 2346,
+    "teams": 27,
+    "first_date": "2023-07-11",
+    "last_date": "2025-05-31"
+  },
+  "fixture": {
+    "home": "Athletic-Club-Bilbao",
+    "away": "Qarabag-FK",
+    "date": "2025-10-22",
+    "competition": "UEFA Champions League, league phase, matchday 3",
+    "venue": "San Mames, Bilbao"
+  },
+  "actual_result": {
+    "home_goals": 3,
+    "away_goals": 1,
+    "outcome_for_home": "Win"
+  },
+  "original_predictions_committed_oct_2025": [
+    {
+      "model": "XGBoost (basic)",
+      "val_accuracy": 0.579,
+      "call": "Win",
+      "p_win": 0.625,
+      "p_draw": 0.197,
+      "p_loss": 0.178
+    },
+    {
+      "model": "XGBoost (class-weighted)",
+      "val_accuracy": 0.545,
+      "call": "Win",
+      "p_win": 0.354,
+      "p_draw": 0.301,
+      "p_loss": 0.345
+    },
+    {
+      "model": "SVM (RBF)",
+      "val_accuracy": 0.557,
+      "call": "Loss",
+      "p_win": 0.292,
+      "p_draw": 0.304,
+      "p_loss": 0.403
+    }
+  ],
+  "original_approach_rerun": {
+    "n_rows": 2346,
+    "n_train": 1759,
+    "n_val": 587,
+    "models": {
+      "XGBoost (basic)": {
+        "train_accuracy": 0.9227,
+        "val_accuracy": 0.5468,
+        "val_log_loss": 1.0384,
+        "fixture_call": "Win",
+        "fixture_p_win": 0.7231,
+        "fixture_p_draw": 0.1027,
+        "fixture_p_loss": 0.1742
+      },
+      "XGBoost (class-weighted)": {
+        "train_accuracy": 0.805,
+        "val_accuracy": 0.5247,
+        "val_log_loss": 0.988,
+        "fixture_call": "Win",
+        "fixture_p_win": 0.4469,
+        "fixture_p_draw": 0.2138,
+        "fixture_p_loss": 0.3393
+      },
+      "SVM (RBF)": {
+        "train_accuracy": 0.631,
+        "val_accuracy": 0.6099,
+        "val_log_loss": 0.8966,
+        "fixture_call": "Loss",
+        "fixture_p_win": 0.2713,
+        "fixture_p_draw": 0.2065,
+        "fixture_p_loss": 0.5222
+      }
+    },
+    "baselines": {
+      "always_majority": {
+        "class": "Win",
+        "accuracy": 0.5298
+      },
+      "class_frequencies": {
+        "accuracy": 0.5298,
+        "log_loss": 1.0171
+      },
+      "train_class_frequencies": {
+        "Draw": 0.228,
+        "Loss": 0.2422,
+        "Win": 0.5298
+      },
+      "rule_xGDiff>0_Win_else_Loss": {
+        "accuracy": 0.6133
+      },
+      "logistic_regression_same_features": {
+        "accuracy": 0.6354,
+        "log_loss": 0.8526
+      }
+    },
+    "fixture_row": {
+      "xG": 1.398,
+      "xGA": 1.939,
+      "xGDiff": -0.541,
+      "Poss": 49.942,
+      "is_Home": 0.0
+    }
+  },
+  "leak_free_evaluation": {
+    "team_form": {
+      "features": [
+        "form_GF",
+        "form_GA",
+        "form_xG",
+        "form_xGA",
+        "form_Poss",
+        "is_Home",
+        "is_Away"
+      ],
+      "n_train": 1792,
+      "n_test": 691,
+      "train_dates": [
+        "2023-08-29",
+        "2024-12-30"
+      ],
+      "test_dates": [
+        "2025-01-01",
+        "2025-05-31"
+      ],
+      "logistic_regression": {
+        "accuracy": 0.5065,
+        "log_loss": 1.0014
+      },
+      "baselines": {
+        "always_majority": {
+          "class": "Win",
+          "accuracy": 0.5268
+        },
+        "class_frequencies": {
+          "accuracy": 0.5268,
+          "log_loss": 1.0189
+        },
+        "train_class_frequencies": {
+          "Draw": 0.2227,
+          "Loss": 0.2333,
+          "Win": 0.5441
+        }
+      },
+      "logloss_minus_baseline": {
+        "mean": -0.0174,
+        "ci95_low": -0.0376,
+        "ci95_high": 0.0028
+      }
+    },
+    "matchup_form": {
+      "features": [
+        "form_GF",
+        "form_GA",
+        "form_xG",
+        "form_xGA",
+        "form_Poss",
+        "opp_form_GF",
+        "opp_form_GA",
+        "opp_form_xG",
+        "opp_form_xGA",
+        "opp_form_Poss",
+        "is_Home",
+        "is_Away"
+      ],
+      "n_train": 520,
+      "n_test": 216,
+      "train_dates": [
+        "2023-09-02",
+        "2024-12-26"
+      ],
+      "test_dates": [
+        "2025-01-02",
+        "2025-05-31"
+      ],
+      "logistic_regression": {
+        "accuracy": 0.4722,
+        "log_loss": 1.0279
+      },
+      "baselines": {
+        "always_majority": {
+          "class": "Loss",
+          "accuracy": 0.412
+        },
+        "class_frequencies": {
+          "accuracy": 0.412,
+          "log_loss": 1.0537
+        },
+        "train_class_frequencies": {
+          "Draw": 0.2538,
+          "Loss": 0.3731,
+          "Win": 0.3731
+        }
+      },
+      "logloss_minus_baseline": {
+        "mean": -0.0258,
+        "ci95_low": -0.0778,
+        "ci95_high": 0.0301
+      }
+    }
+  },
+  "leak_free_fixture_prediction": {
+    "home": "Athletic-Club-Bilbao",
+    "away": "Qarabag-FK",
+    "as_of": "2025-10-22",
+    "n_train": 736,
+    "feature_row": {
+      "form_GF": 1.0,
+      "form_GA": 1.4,
+      "form_xG": 1.12,
+      "form_xGA": 1.38,
+      "form_Poss": 48.6,
+      "opp_form_GF": 1.0,
+      "opp_form_GA": 2.4,
+      "opp_form_xG": 1.16,
+      "opp_form_xGA": 2.18,
+      "opp_form_Poss": 57.6,
+      "is_Home": 1.0,
+      "is_Away": 0.0
+    },
+    "home_form_last_match": "2025-05-25",
+    "away_form_last_match": "2025-01-30",
+    "home_form_matches": [
+      {
+        "Date": "2025-05-08",
+        "Comp": "Europa Lg",
+        "Opponent": "eng Manchester Utd",
+        "GF": 1.0,
+        "GA": 4.0,
+        "xG": 0.8,
+        "xGA": 2.2,
+        "Poss": 49.0
+      },
+      {
+        "Date": "2025-05-11",
+        "Comp": "La Liga",
+        "Opponent": "Alavés",
+        "GF": 1.0,
+        "GA": 0.0,
+        "xG": 1.3,
+        "xGA": 0.4,
+        "Poss": 59.0
+      },
+      {
+        "Date": "2025-05-15",
+        "Comp": "La Liga",
+        "Opponent": "Getafe",
+        "GF": 2.0,
+        "GA": 0.0,
+        "xG": 1.2,
+        "xGA": 0.4,
+        "Poss": 65.0
+      },
+      {
+        "Date": "2025-05-18",
+        "Comp": "La Liga",
+        "Opponent": "Valencia",
+        "GF": 1.0,
+        "GA": 0.0,
+        "xG": 1.1,
+        "xGA": 0.4,
+        "Poss": 45.0
+      },
+      {
+        "Date": "2025-05-25",
+        "Comp": "La Liga",
+        "Opponent": "Barcelona",
+        "GF": 0.0,
+        "GA": 3.0,
+        "xG": 1.2,
+        "xGA": 3.5,
+        "Poss": 25.0
+      }
+    ],
+    "away_form_matches": [
+      {
+        "Date": "2024-11-07",
+        "Comp": "Europa Lg",
+        "Opponent": "no Bodø/Glimt",
+        "GF": 2.0,
+        "GA": 1.0,
+        "xG": 0.7,
+        "xGA": 2.7,
+        "Poss": 45.0
+      },
+      {
+        "Date": "2024-11-28",
+        "Comp": "Europa Lg",
+        "Opponent": "fr Lyon",
+        "GF": 1.0,
+        "GA": 4.0,
+        "xG": 2.5,
+        "xGA": 2.3,
+        "Poss": 56.0
+      },
+      {
+        "Date": "2024-12-12",
+        "Comp": "Europa Lg",
+        "Opponent": "se Elfsborg",
+        "GF": 0.0,
+        "GA": 1.0,
+        "xG": 1.0,
+        "xGA": 1.5,
+        "Poss": 69.0
+      },
+      {
+        "Date": "2025-01-23",
+        "Comp": "Europa Lg",
+        "Opponent": "ro FCSB",
+        "GF": 2.0,
+        "GA": 3.0,
+        "xG": 1.4,
+        "xGA": 0.7,
+        "Poss": 63.0
+      },
+      {
+        "Date": "2025-01-30",
+        "Comp": "Europa Lg",
+        "Opponent": "gr Olympiacos",
+        "GF": 0.0,
+        "GA": 3.0,
+        "xG": 0.2,
+        "xGA": 3.7,
+        "Poss": 55.0
+      }
+    ],
+    "call_for_home": "Win",
+    "p_win": 0.5718,
+    "p_draw": 0.1015,
+    "p_loss": 0.3267
+  }
+}
