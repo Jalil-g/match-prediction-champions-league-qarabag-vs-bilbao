@@ -1,0 +1,4 @@
+# Only for the historical scraper (scripts/fbref_data_downloader.py), which FBref now blocks.
+-r ../requirements.txt
+requests==2.34.2
+lxml==6.2.1
