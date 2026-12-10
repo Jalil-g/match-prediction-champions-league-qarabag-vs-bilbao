@@ -114,9 +114,11 @@ if __name__ == "__main__":
     'Barcelona': '206d90db',
     'Atletico-Madrid': 'db3b9613',
     'Athletic-Club-Bilbao': '2b390eca',
-    'Real-Sociedad': 'e4a775cb',
+    # e4a775cb is Nottingham Forest, not Real Sociedad (the original label was wrong)
+    'Nottingham-Forest': 'e4a775cb',
     'Villarreal': '2a8183b3',
-    'Real-Betis': 'f25da7fb',
+    # f25da7fb is Celta Vigo, not Real Betis (the original label was wrong)
+    'Celta-Vigo': 'f25da7fb',
     'Sevilla': 'ad2be733',
     'Osasuna': '03c57e2b',
     'Getafe': '7848bd64',
