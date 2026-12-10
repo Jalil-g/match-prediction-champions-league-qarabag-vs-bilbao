@@ -401,7 +401,7 @@ def _round(obj, nd=4):
 
 def run_all(data_dir: Path | str = DATA_DIR) -> dict:
     df = load_matches(data_dir)
-    return _round({
+    return {
         "data": {"team_match_rows": len(df),
                  "rows_with_all_stats": int(df.dropna(subset=["GF", "GA", "xG", "xGA", "Poss"]).shape[0]),
                  "teams": int(df["Team"].nunique()),
@@ -413,7 +413,7 @@ def run_all(data_dir: Path | str = DATA_DIR) -> dict:
         "original_approach_rerun": original_approach(df),
         "leak_free_evaluation": evaluate_form_models(df),
         "leak_free_fixture_prediction": predict_match(df, FIXTURE["home"], FIXTURE["away"], FIXTURE["date"]),
-    })
+    }
 
 
 def _fmt(x):
@@ -459,7 +459,7 @@ def main() -> None:
     print_report(results)
     RESULTS_DIR.mkdir(exist_ok=True)
     path = RESULTS_DIR / "metrics.json"
-    path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(_round(results), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"\nWrote {path.relative_to(REPO_DIR)}")
 
 
