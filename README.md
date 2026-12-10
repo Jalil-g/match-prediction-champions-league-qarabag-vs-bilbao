@@ -85,9 +85,14 @@ The notebook `data_clean_train.ipynb` walks through all of this with tables and 
   HTTP 403 and a Cloudflare challenge. FBref has also reportedly stopped publishing xG (January 2026; secondary
   reports, not confirmed here). The data cannot be refreshed with this code, and the script is kept for reference only.
 
-> The CSV files in `data/` were collected from FBref (Sports Reference LLC) on 14-15 October 2025; expected-goals
-> figures originate from Opta. They are included only so the analysis can be reproduced, are not covered by this
-> repository's license, and remain subject to their owners' terms. They will be removed on request.
+**The data is not included in this repository.** The match logs were collected from FBref (Sports Reference LLC)
+on 14-15 October 2025, and expected-goals figures originate from Opta; they remain subject to their owners' terms, so
+the CSV files are not redistributed here. Earlier commits did include them. The committed notebook outputs and
+`results/metrics.json` contain only aggregate numbers produced from that snapshot.
+
+To rerun the analysis you need your own copy of the match logs: one `data/<club>_matchlogs.csv` per club with the
+FBref "Scores & Fixtures" columns plus a `Team` column (`matchpred.load_matches()` shows exactly which columns are
+read). `data/` is git-ignored.
 
 ## Setup and usage
 
@@ -98,18 +103,20 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
+pytest                             # run the tests (data-dependent ones are skipped without data/)
+
+# these two need the match logs in data/ (see "Data" above)
 python -m matchpred                # print the evaluation, write results/metrics.json
-pytest                             # run the tests
 jupyter nbconvert --to notebook --execute --inplace data_clean_train.ipynb   # rerun the notebook
 ```
 
-Or open `data_clean_train.ipynb` in Jupyter / VS Code and run all cells. Results are deterministic: two runs
-give identical numbers.
+The notebook is committed with its outputs, so it can be read without the data. With the data in place, results
+are deterministic: two runs give identical numbers.
 
 ## Repository layout
 
 ```
-data/                         frozen FBref snapshot, one *_matchlogs.csv per club
+data/                         (git-ignored) your local copy of the match logs; not distributed
 data_clean_train.ipynb        the case study notebook
 matchpred.py                  cleaning, features, models, evaluation (python -m matchpred)
 results/metrics.json          numbers produced by python -m matchpred
@@ -128,5 +135,5 @@ requirements.txt              pinned dependencies
 
 ## License
 
-No license has been chosen yet for the code. The data in `data/` is not covered by any license in this repository;
-see the notice above.
+No license has been chosen yet for the code. The match data is not distributed with this repository; see the
+notice above.

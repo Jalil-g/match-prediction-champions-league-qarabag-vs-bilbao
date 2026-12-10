@@ -13,3 +13,6 @@ venv/
 # OS
 .DS_Store
 
+
+# Scraped FBref match logs: kept locally, not distributed (see README)
+data/

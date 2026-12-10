@@ -96,13 +96,18 @@ def test_form_as_of_matches_rolling_definition():
     assert m.form_as_of(df, "A", df["Date"].iloc[-1])["xG"] == pytest.approx(np.mean([20, 30, 40, 50, 60]))
 
 
-# --- checks on the committed data snapshot -------------------------------------------------
+# --- checks on the local data snapshot (not distributed with the repo; skipped when absent) ---
+
+HAVE_DATA = any(m.DATA_DIR.glob("*_matchlogs.csv"))
+needs_data = pytest.mark.skipif(not HAVE_DATA, reason="FBref snapshot not present in data/ (see README)")
+
 
 @pytest.fixture(scope="module")
 def matches():
     return m.load_matches()
 
 
+@needs_data
 def test_snapshot_row_counts(matches):
     assert len(matches) == 2639
     assert matches["Team"].nunique() == 27
@@ -110,6 +115,7 @@ def test_snapshot_row_counts(matches):
     assert len(legacy.dropna(subset=["GF", "GA", "xG", "xGA", "Poss"])) == 2336
 
 
+@needs_data
 def test_team_files_hold_the_club_they_are_named_after():
     for f in sorted(m.DATA_DIR.glob("*_matchlogs.csv")):
         df = pd.read_csv(f)
@@ -122,6 +128,7 @@ def test_team_files_hold_the_club_they_are_named_after():
     assert "Iago Aspas" in set(celta["Captain"])
 
 
+@needs_data
 def test_chronological_split_and_baselines(matches):
     res = m.evaluate_form_models(matches)
     for e in res.values():
@@ -129,6 +136,7 @@ def test_chronological_split_and_baselines(matches):
         assert {"always_majority", "class_frequencies"} <= set(e["baselines"])
 
 
+@needs_data
 def test_fixture_row_is_pre_match_with_athletic_at_home(matches):
     p = m.predict_match(matches, m.FIXTURE["home"], m.FIXTURE["away"], m.FIXTURE["date"])
     assert p["feature_row"]["is_Home"] == 1
