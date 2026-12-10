@@ -1,0 +1,10 @@
+# Python 3.11+. Versions verified to run the notebook, the evaluation and the tests.
+pandas==3.1.2
+numpy==2.4.6
+scikit-learn==1.9.1
+xgboost==3.2.0
+matplotlib==3.11.2
+seaborn==0.13.2
+nbconvert==7.18.0
+ipykernel==7.4.0
+pytest==9.2.0
